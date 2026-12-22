@@ -5,7 +5,7 @@ from random import Random
 
 ROOT = Path(r"/data/scybw5/mapping_challenge/v2.0")
 TRAIN_SOURCE = ROOT / "train/annotations/annotation_non_augmented-small.json"
-TRAIN_VAL_TARGET = ROOT / "val/annotations/train_annotation-small.json"
+TRAIN_VAL_TARGET = ROOT / "val/annotations/train_annotation_non_augmented-small.json"
 SAMPLE_SIZE = 1000
 SEED = 42
 
