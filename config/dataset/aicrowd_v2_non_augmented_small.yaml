@@ -14,3 +14,5 @@ aicrowd:
   valid_annot_path: '/data/scybw5/mapping_challenge/v2.0/val/annotations/annotation_non_augmented-small.json'
   test_image_path: '/data/scybw5/mapping_challenge/v2.0/test/images/'
   test_annot_path: '/data/scybw5/mapping_challenge/v2.0/test/annotations/annotation_non_augmented-small.json'
+  train_val_image_path: '/data/scybw5/mapping_challenge/v2.0/train/images/'
+  train_val_annot_path: '/data/scybw5/mapping_challenge/v2.0/val/annotations/train_annotation-small.json'
