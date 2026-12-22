@@ -17,7 +17,7 @@ hydra:
 
 meta:
   task: ['train']
-  appendix: v2_non_augmented_small_train
+  appendix: v2_non_augmented_small_train_train_set_validation
   max_steps: -1 #200 #Remove when not debugging
   num_visual_inference_sample: 0
   country: ''

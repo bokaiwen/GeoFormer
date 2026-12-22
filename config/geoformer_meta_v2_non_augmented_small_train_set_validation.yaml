@@ -1,0 +1,57 @@
+
+defaults:
+  - _self_  
+  - dataset: aicrowd 
+  - model: geoformer 
+  - override hydra/launcher: joblib
+  - override hydra/hydra_logging: disabled  
+  - override hydra/job_logging: disabled  
+
+#Only for WandB offline logging 
+hydra:  
+  output_subdir: null  
+  run:  
+    dir: .
+  # launcher:
+  #   n_jobs: 3 # override the number of jobs for joblib
+
+meta:
+  task: ['train']
+  appendix: v2_non_augmented_small_train_train_set_validation
+  max_steps: -1 #200 #Remove when not debugging
+  num_visual_inference_sample: 0
+  country: ''
+  max_num_inf_samples:  
+  subset_training: False #Use only a random 1000 of observations
+  num_examples_in_subset: 
+  group: 'bmvc24'
+  run_group:  # 
+  num_epochs: 100 
+  patience: 3 
+  precision: 16-mixed 
+  warmup_steps: 0
+  learning_rate: 0.0002
+  grad_clipping_val: 5.0
+  batch_size: 2
+  valid_batch_size: 2
+  check_val_n_epochs: 1
+  device: 'cuda'
+  distributed_backend: 'ddp_find_unused_parameters_true' #auto
+  num_gpus: 2
+  num_workers: 2
+  num_nodes: None
+  job_type: 'train'
+  log_training_sample: true
+  loss: 'nll' 
+  inf_type: 'greedy' #['nucleus','greedy'] 
+  seed: 42
+  wandb_mode: 'online'
+  restore_from_checkpoint: false
+  run_string_added: ''
+  chkpt_local_path_name: ''
+  use_untrained_config: false 
+  chkpt_use_latest: false
+  chkpt_local_path: ''
+  checkpoint_run_uri: ''
+  checkpoint_artifact_uri: ''
+  
