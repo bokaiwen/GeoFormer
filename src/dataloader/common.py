@@ -55,6 +55,21 @@ def dataset_loader(cfg, module_root_path=None, **kwargs):
         return ds, valid_ds, test_ds
 
 
+def train_val_dataset_loader(cfg, module_root_path=None):
+
+    train_val_path_to_images = cfg.dataset.aicrowd.train_val_image_path
+    train_val_path_to_json = cfg.dataset.aicrowd.train_val_annot_path
+
+    train_val_ds = Aicrowd(
+        json_path=os.path.join(module_root_path, train_val_path_to_json),
+        img_dir=os.path.join(module_root_path, train_val_path_to_images),
+        rand_augs=False,
+        **cfg.dataset.aicrowd,
+    )
+
+    return train_val_ds
+
+
 def exists(obj):
     return obj is not None
 

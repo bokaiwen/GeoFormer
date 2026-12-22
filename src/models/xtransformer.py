@@ -274,7 +274,7 @@ class XTransformerTrainer(pl.LightningModule):
 
         return loss
 
-    def validation_step(self, batch, batch_idx):
+    def validation_step(self, batch, batch_idx, dataloader_idx=0):
 
         tgt_sequence, img = batch["vertices_flat"].to(self.device).transpose(
             0, 1
@@ -287,14 +287,20 @@ class XTransformerTrainer(pl.LightningModule):
 
         loss = self(tgt_sequence=tgt_sequence, img=img, global_context=global_context)
 
+        if dataloader_idx == 0:
+            loss_name = "val_loss"
+        else:
+            loss_name = "val_loss_train"
+
         self.log(
-            "val_loss",
+            loss_name,
             loss,
             on_step=False,
             on_epoch=True,
             prog_bar=True,
             sync_dist=True,
             batch_size=img.shape[0],
+            add_dataloader_idx=False,
         )
 
     def generate(

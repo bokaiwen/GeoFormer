@@ -83,6 +83,11 @@ def main(cfg: DictConfig) -> None:
 
     ds, valid_ds, _ = common.dataset_loader(cfg, module_root_path=root_path)
 
+    if "train" in cfg.meta.task:
+        train_val_ds = common.train_val_dataset_loader(
+            cfg, module_root_path=root_path
+        )
+
     collate_fn = data_utils.collate_fn_multipolygon
 
     if cfg.meta.subset_training:
@@ -130,6 +135,17 @@ def main(cfg: DictConfig) -> None:
             pin_memory=True,
             num_workers=int(cfg.meta.num_workers // 2),
         )
+
+        if "train" in cfg.meta.task:
+            train_val_ds = DataLoader(
+                train_val_ds,
+                batch_size=cfg.meta.valid_batch_size,
+                collate_fn=valid_ds.collate_fn,
+                shuffle=False,
+                drop_last=False,
+                pin_memory=True,
+                num_workers=int(cfg.meta.num_workers // 2),
+            )
 
         train_batch = next(iter(ds))
         val_batch = next(iter(valid_ds))
@@ -295,9 +311,11 @@ def main(cfg: DictConfig) -> None:
             cfg.model = model_config.model
             plyformer.greedy = cfg.meta.inf_type
 
-            trainer.fit(plyformer, ds, valid_ds)
-        else:
-            trainer.fit(plyformer, ds, valid_ds)
+        trainer.fit(
+            plyformer,
+            train_dataloaders=ds,
+            val_dataloaders=[valid_ds, train_val_ds],
+        )
 
         run_name = run_name
 
