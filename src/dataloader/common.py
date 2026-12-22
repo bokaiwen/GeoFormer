@@ -24,6 +24,9 @@ def dataset_loader(cfg, module_root_path=None, **kwargs):
         valid_path_to_images = cfg.dataset.aicrowd.valid_image_path
         valid_path_to_json = cfg.dataset.aicrowd.valid_annot_path
 
+        test_path_to_images = cfg.dataset.aicrowd.test_image_path
+        test_path_to_json = cfg.dataset.aicrowd.test_annot_path
+
         perform_rand_augs = cfg.dataset.aicrowd.get("enable_rand_augs", True)
 
         print(f"PERFORMING AUGMENTATIONS: Using RandAugs: {perform_rand_augs}")
@@ -42,12 +45,14 @@ def dataset_loader(cfg, module_root_path=None, **kwargs):
             **cfg.dataset.aicrowd,
         )
 
-        test_ds = valid_ds  # Test set equals validation set for aicrowd
+        test_ds = Aicrowd(
+            json_path=os.path.join(module_root_path, test_path_to_json),
+            img_dir=os.path.join(module_root_path, test_path_to_images),
+            rand_augs=False,
+            **cfg.dataset.aicrowd,
+        )
 
-        if exists(test_ds):
-            return ds, valid_ds, test_ds
-
-        return ds, valid_ds, None
+        return ds, valid_ds, test_ds
 
 
 def exists(obj):

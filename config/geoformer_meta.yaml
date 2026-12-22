@@ -16,8 +16,8 @@ hydra:
   #   n_jobs: 3 # override the number of jobs for joblib
 
 meta:
-  task: ['train','test','inference'] 
-  appendix: aicrowd-SWINv3 
+  task: ['train']
+  appendix: v2_non_augmented_small_train
   max_steps: -1 #200 #Remove when not debugging
   num_visual_inference_sample: 0
   country: ''
@@ -29,16 +29,16 @@ meta:
   num_epochs: 100 
   patience: 3 
   precision: 16-mixed 
-  warmup_steps: 1000
-  learning_rate: 3e-4 
+  warmup_steps: 0
+  learning_rate: 0.0002
   grad_clipping_val: 5.0
-  batch_size: 12 
-  valid_batch_size: 6
-  check_val_n_epochs: 2 
+  batch_size: 2
+  valid_batch_size: 2
+  check_val_n_epochs: 1
   device: 'cuda'
-  distributed_backend: 'ddp_find_unused_parameters_true' #auto 
-  num_gpus: -1 
-  num_workers: 16 
+  distributed_backend: 'ddp_find_unused_parameters_true' #auto
+  num_gpus: 2
+  num_workers: 2
   num_nodes: None
   job_type: 'train'
   log_training_sample: true
@@ -46,9 +46,9 @@ meta:
   inf_type: 'greedy' #['nucleus','greedy'] 
   seed: 42
   wandb_mode: 'online'
-  restore_from_checkpoint: true
+  restore_from_checkpoint: false
   run_string_added: ''
-  chkpt_local_path_name: aa53b2d2-transformer_xformer-swinv2-512-pyramid_True-spatial_False-num_layers_8-num_heads_24-alibi_heads_8-rope_True-mask_0.15-aicrowd-SWINv3
+  chkpt_local_path_name: ''
   use_untrained_config: false 
   chkpt_use_latest: false
   chkpt_local_path: ''

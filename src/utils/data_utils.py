@@ -300,6 +300,8 @@ def collate_fn_multipolygon(
     bdict["vtx_list"] = [b["vtx_list"] for b in batch]
     bdict["vertices"] = bdict["vtx_list"]
 
+    bdict["image_id"] = [sample["img_id"] for sample in batch]
+
     return bdict
 
 
